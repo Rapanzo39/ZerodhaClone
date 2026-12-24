@@ -1,3 +1,4 @@
+
 export const watchlist = [
   {
     name: "INFY",

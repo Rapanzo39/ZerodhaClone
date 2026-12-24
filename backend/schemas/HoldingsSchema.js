@@ -5,9 +5,10 @@ const HoldingSchema = new Schema({
         name: String, 
         qty: Number,
         avg: Number,
-        Price: Number,
-        net: Number,
-        day: Number,
+        price: Number,
+        net: String,
+        day: String,
+        isLoss: Boolean,
 });
 
 module.exports = { HoldingSchema };
