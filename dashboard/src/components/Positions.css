@@ -1,0 +1,299 @@
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #424242;
+}
+
+
+/* Empty State */
+
+.no-data {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+
+  color: #666;
+}
+
+
+.no-data h4 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+
+.no-data p {
+  color: #888;
+}
+
+
+
+/* Table Container */
+
+.order-table {
+
+  background: white;
+
+  border-radius: 14px;
+
+  padding: 20px;
+
+  box-shadow:
+  0 4px 20px rgba(0,0,0,0.06);
+
+  overflow-x: auto;
+
+}
+
+
+
+
+table {
+
+  width:100%;
+
+  border-collapse: collapse;
+
+}
+
+
+
+
+thead {
+
+  background:#f8f9fa;
+
+}
+
+
+
+
+th {
+
+  text-align:left;
+
+  padding:16px;
+
+  font-size:14px;
+
+  color:#666;
+
+  font-weight:600;
+
+  border-bottom:1px solid #eee;
+
+}
+
+
+
+
+
+td {
+
+  padding:16px;
+
+  font-size:15px;
+
+  color:#333;
+
+  border-bottom:1px solid #f1f1f1;
+
+}
+
+
+
+
+
+tbody tr {
+
+  transition:0.2s;
+
+}
+
+
+
+tbody tr:hover {
+
+  background:#f8fbff;
+
+}
+
+
+
+
+
+/* Profit Loss */
+
+.profit {
+
+  color:#00a86b !important;
+
+  font-weight:600;
+
+}
+
+
+
+.loss {
+
+  color:#e53935 !important;
+
+  font-weight:600;
+
+}
+
+
+
+/* Responsive */
+
+@media(max-width:768px){
+
+  .order-table{
+
+    padding:10px;
+
+  }
+
+
+  th,td{
+
+    padding:12px;
+
+    font-size:13px;
+
+  }
+
+
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 992px) {
+
+  .title {
+
+    font-size: 22px;
+
+  }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .title {
+
+    font-size: 20px;
+
+    margin-bottom: 18px;
+
+  }
+
+  .order-table {
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    overflow-x: auto;
+
+    -webkit-overflow-scrolling: touch;
+
+  }
+
+  table {
+
+    min-width: 700px;
+
+  }
+
+  th,
+  td {
+
+    padding: 12px;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+  }
+
+  .no-data {
+
+    height: 220px;
+
+    padding: 20px;
+
+    text-align: center;
+
+  }
+
+  .no-data h4 {
+
+    font-size: 18px;
+
+  }
+
+  .no-data p {
+
+    font-size: 14px;
+
+  }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .title {
+
+    font-size: 18px;
+
+  }
+
+  .order-table {
+
+    padding: 8px;
+
+  }
+
+  th,
+  td {
+
+    padding: 10px;
+
+    font-size: 12px;
+
+  }
+
+  .no-data h4 {
+
+    font-size: 16px;
+
+  }
+
+  .no-data p {
+
+    font-size: 13px;
+
+  }
+
+}

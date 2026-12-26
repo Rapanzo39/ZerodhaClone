@@ -1,0 +1,278 @@
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar-container{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+
+    height:70px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 25px;
+
+    background:#ffffff;
+
+    border-bottom:1px solid #e5e7eb;
+
+    z-index:1000;
+
+    box-shadow:none;
+}
+
+/* =========================
+   INDICES
+========================= */
+
+.indices-container{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.index-box{
+    display:flex;
+    flex-direction:column;
+
+    padding:8px 12px;
+
+    border-radius:10px;
+
+    transition:.25s ease;
+}
+
+.index-box:hover{
+    background:#f3f4f6;
+}
+
+.index-name{
+    font-size:11px;
+    font-weight:600;
+    color:#6b7280;
+    margin-bottom:2px;
+}
+
+.index-values{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.index-value{
+    font-size:14px;
+    font-weight:700;
+    color:#111827;
+}
+
+.index-change{
+    font-size:13px;
+    font-weight:600;
+}
+
+.index-change.up{
+    color:#16a34a;
+}
+
+.index-change.down{
+    color:#ef4444;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark-mode .topbar-container{
+    background:#111827;
+    border-bottom:1px solid #374151;
+}
+
+body.dark-mode .index-box:hover{
+    background:#1f2937;
+}
+
+body.dark-mode .index-name{
+    color:#9ca3af;
+}
+
+body.dark-mode .index-value{
+    color:#f9fafb;
+}
+
+body.dark-mode .index-change.up{
+    color:#22c55e;
+}
+
+body.dark-mode .index-change.down{
+    color:#ef4444;
+}
+
+/* =========================
+   RESPONSIVE - TABLET
+========================= */
+
+@media (max-width: 992px) {
+
+  .topbar-container {
+    padding: 0 18px;
+    height: 65px;
+  }
+
+  .indices-container {
+    gap: 16px;
+  }
+
+  .index-box {
+    padding: 6px 8px;
+  }
+
+  .index-name {
+    font-size: 10px;
+  }
+
+  .index-value {
+    font-size: 13px;
+  }
+
+  .index-change {
+    font-size: 12px;
+  }
+
+}
+
+
+/* =========================
+   RESPONSIVE - MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .topbar-container {
+
+    height: auto;
+
+    min-height: 60px;
+
+    padding: 10px 15px;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+  }
+
+  .indices-container {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    gap: 12px;
+
+    padding-bottom: 4px;
+
+    scrollbar-width: none;
+
+  }
+
+  .indices-container::-webkit-scrollbar {
+
+    display: none;
+
+  }
+
+  .index-box {
+
+    flex: 0 0 auto;
+
+    min-width: 120px;
+
+    padding: 8px 10px;
+
+    background: #f9fafb;
+
+  }
+
+  .index-name {
+
+    font-size: 10px;
+
+  }
+
+  .index-value {
+
+    font-size: 13px;
+
+  }
+
+  .index-change {
+
+    font-size: 12px;
+
+  }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .topbar-container {
+
+    padding: 10px 12px;
+
+  }
+
+  .index-box {
+
+    min-width: 105px;
+
+    padding: 6px 8px;
+
+  }
+
+  .index-name {
+
+    font-size: 9px;
+
+  }
+
+  .index-value {
+
+    font-size: 12px;
+
+  }
+
+  .index-change {
+
+    font-size: 11px;
+
+  }
+
+}
+
+
+/* =========================
+   DARK MODE MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  body.dark-mode .index-box {
+
+    background: #1f2937;
+
+  }
+
+}
