@@ -28,7 +28,7 @@ const Login = () => {
       setLoading(true);
 
       const res = await axios.post(
-        "https://zerodhaclone-backend-b7nd.onrender.com/login",
+         "http://localhost:3002/login",
         {
           email,
           password,
