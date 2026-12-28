@@ -28,8 +28,7 @@ exports.getSummary = async (req, res) => {
 
     const pnl = currentValue - investment;
 
-    const pnlPercent =
-      investment > 0 ? (pnl / investment) * 100 : 0;
+    const pnlPercent = investment > 0 ? (pnl / investment) * 100 : 0;
 
     return res.json({
       fullname: user.fullname || "",
