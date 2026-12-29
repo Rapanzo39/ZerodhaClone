@@ -1,12 +1,12 @@
+
 const { HoldingsModel } = require("../model/HoldingsModel");
 
-// Get All Holdings
-
+// Get Holdings of Logged-in User
 exports.getHoldings = async (req, res) => {
   try {
-    const holdings = await HoldingsModel.find({
-      userId: req.params.userId,
-    });
+    const userId = req.user.id;
+
+    const holdings = await HoldingsModel.find({ userId });
 
     const updatedHoldings = holdings.map((stock) => {
       const price = Number(stock.price);
@@ -21,11 +21,12 @@ exports.getHoldings = async (req, res) => {
       };
     });
 
-    res.json(updatedHoldings);
-  } catch (err) {
-    console.log(err);
+    return res.json(updatedHoldings);
 
-    res.status(500).json({
+  } catch (err) {
+    console.error("Error fetching holdings:", err);
+
+    return res.status(500).json({
       message: "Error fetching holdings",
     });
   }

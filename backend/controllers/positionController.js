@@ -1,12 +1,12 @@
+
 const { PositionsModel } = require("../model/PositionsModel");
 
-// GET POSITIONS
-
+// GET POSITIONS OF LOGGED-IN USER
 exports.getPositions = async (req, res) => {
   try {
-    const positions = await PositionsModel.find({
-      userId: req.params.userId,
-    });
+    const userId = req.user.id;
+
+    const positions = await PositionsModel.find({ userId });
 
     const updatedPositions = positions.map((stock) => {
       const price = Number(stock.price);
@@ -15,26 +15,24 @@ exports.getPositions = async (req, res) => {
 
       const pnl = price * qty - avg * qty;
 
-      const changePercent = avg > 0 ? ((price - avg) / avg) * 100 : 0;
+      const changePercent =
+        avg > 0 ? ((price - avg) / avg) * 100 : 0;
 
       return {
         ...stock._doc,
-
         price,
-
-        pnl: pnl,
-
+        pnl,
         day: changePercent.toFixed(2) + "%",
-
         net: changePercent.toFixed(2) + "%",
       };
     });
 
-    res.json(updatedPositions);
-  } catch (err) {
-    console.log(err);
+    return res.json(updatedPositions);
 
-    res.status(500).json({
+  } catch (err) {
+    console.error("Error fetching positions:", err);
+
+    return res.status(500).json({
       message: "Error fetching positions",
     });
   }

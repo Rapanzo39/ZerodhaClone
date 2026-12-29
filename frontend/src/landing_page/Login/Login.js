@@ -45,12 +45,9 @@ const Login = () => {
       localStorage.setItem("user", JSON.stringify(user));
 
       // Redirect to Dashboard
-      setTimeout(() => {
-        window.location.href =
-  `https://zerodha-clone-seven-kappa.vercel.app/?token=${encodeURIComponent(
-    token
-  )}&user=${encodeURIComponent(JSON.stringify(user))}`;
-      });
+     setTimeout(() => {
+  window.location.href = "http://localhost:3000/";
+}, 500);
 
     } catch (err) {
       console.log(err);
